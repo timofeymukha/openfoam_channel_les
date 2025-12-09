@@ -1,6 +1,39 @@
 #!/bin/sh
-decomposePar
-mpirun -n 192 pimpleFoam -parallel
+
+# This scirpt is setup to run in serial for demonstration purposes.
+# A realistic scenario is that you are running this on a cluster.
+# In this case, run
+# decomposePar 
+# after constucting the mesh and run funkySetFields and the solver 
+# in parallel. Some other commands also have to be adjusted, such
+# as the rm.
+
+# Copy dummy initial conidtions
+cp -r 0.org 0
+
+# Generate the grid
+blockMesh
+
+# Generate intial conditions
+funkySetFields -time 0
+
+# Run the solver. It will stop at time 250, which corresponds to the 
+# initial transient. You may want to make an initial investigation of
+# the results at this point, to check for any obvious issues. There
+# should not be any, but this is just good practice in general.
+pimpleFoam
+
+# Remove the mean fields to restart the averages. Then new averages
+# will not be contaminated by the initial transient.
+rm 250/*Mean
+rm -r 250/uniform
+
+# Change the endTime in the controlDict to 750 and run the solver again.
+pimpleFoam
+
+# Average in xz
 postChannelFlow -latestTime
+
+# Compute the TKE budgets
 channelBudgets -latestTime
 

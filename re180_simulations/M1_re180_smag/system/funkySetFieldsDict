@@ -29,8 +29,8 @@ expressions
         eps 3e-2;
         kx 8;
         kz 9;
-        nu 1e-4;
-        utau 5.43496e-02;
+        nu 3.5e-4;
+        utau 6.37309e-2;
 
 //alpha #eval{$kx * 8};
 //beta #eval{$kz * 4 / 3};
