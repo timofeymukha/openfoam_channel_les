@@ -1,3 +1,6 @@
 processor*
 .spyproject
-figures/
+figures/*
+!figures/from_paper/
+!figures/from_paper/**
+
