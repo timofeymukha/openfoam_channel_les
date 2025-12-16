@@ -70,7 +70,7 @@ more as a demonstration of all the necessary steps to run the case.
 # A realistic scenario is that you are running this on a cluster.
 # In this case, run
 # decomposePar 
-# after constucting the mesh and run funkySetFields and the solver 
+# after constucting the grid and run funkySetFields and the solver 
 # in parallel. Some other commands also have to be adjusted, such
 # as the rm.
 
@@ -104,12 +104,19 @@ postChannelFlow -latestTime
 channelBudgets -latestTime
 ```
 
+An additional comment is necessary regarding the `re180_*` cases. In our work,
+we initialized them by mapping the solution from the Re_tau 1000 data, using
+`mapFields`. This ensures transition (which is difficult at a low Re number), 
+but leads to a long transient. In the provided case setups the `funkySetFeildsDict`
+was adjusted in the `re180_*` cases to match the DNS data for y^+, but we never
+tested whether the case will transition.
+
 ## Data for each case
 
 For each of the cases `M1`, `M2` and `M3`, the following is provided.
 
 - A dummy `0.org` directory with constant initial conditions.
-- A `constant` directory, with no mesh.
+- A `constant` directory, with no grid.
 - A `system` directory with all the necessary configuration files, including a
   `blockMeshDict` to generate the grid.
 - A `postProcessing` directory with subdirectory `collapsedFields` containing
@@ -123,11 +130,8 @@ For each of the cases `M1`, `M2` and `M3`, the following is provided.
 - `coherence_*.txt` files containing the linear coherence spectra with respect
   to $y^+ = 2$.
 
-For the remaining cases so of the results are not present. None of them contain
-spectra, coherence and in-place statistics, because probes data were not collected.
-
-
-
+For the remaining cases, probe data has not been collected, so the corresponding
+results are not present (`plane_stats.txt`, `z_spectrum:_*.txt`, `coherence_*.txt`.
 
 ## Probe data
 
