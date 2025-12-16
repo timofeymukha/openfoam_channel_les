@@ -10,8 +10,10 @@ import h5py
 # %%
 DATA = ".."
 
+# Viscosity
 nu = 5e-5
 
+# Select the data file from one of the cases
 data = h5py.File(join(DATA, "M1", "probes_u.hdf5"), "r")
 
 t = data["times"][:]
@@ -24,6 +26,7 @@ ny = y.size
 nz = z.size
 nt = t.size
 
+# DNS values of utau
 utau = 5.00256e-02
 yplus = y * utau / nu
 

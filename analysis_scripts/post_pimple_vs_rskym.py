@@ -207,7 +207,7 @@ def plot_re():
         plt.semilogx(
             cases[name]["y+"],
             cases[name]["vv"] / cases[name]["utau"] ** 2,
-            "--",
+            ":",
             lw=1,
             color=colors[i],
         )
@@ -219,7 +219,7 @@ def plot_re():
             color=colors[i],
         )
 
-    plt.plot(dns_mean[:, 1], dns_fluct[:, 3], "--k", lw=1)
+    plt.plot(dns_mean[:, 1], dns_fluct[:, 3], ":k", lw=1)
     plt.plot(dns_mean[:, 1], dns_fluct[:, 4], "-.k", lw=1)
     plt.xlim(1, 1000)
     plt.ylim(0, 2.5)
@@ -234,7 +234,7 @@ def plot_re():
 
     plt.subplots_adjust(bottom=0.45)  # Make space for the legend
 
-    plt.savefig(join(SAVE_PATH, "re_rk.pdf"), bbox_inches="tight", pad_inches=0.02)
+    plt.savefig(join(SAVE_PATH, "figure_16.pdf"), bbox_inches="tight", pad_inches=0.02)
 
 
 plot_re()
@@ -286,7 +286,7 @@ def plot_eps_num():
     plt.xlim(0.2, 1000)
     plt.tight_layout()
 
-    plt.savefig(join(SAVE_PATH, "eps_num_rk.pdf"), bbox_inches="tight", pad_inches=0.02)
+    plt.savefig(join(SAVE_PATH, "figure_15.pdf"), bbox_inches="tight", pad_inches=0.02)
 
 
 plot_eps_num()

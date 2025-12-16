@@ -263,7 +263,7 @@ def plot_re_stresses():
 
     plt.subplots_adjust(bottom=0.35)  # Make space for the legend
 
-    plt.savefig(join(SAVE_PATH, "re_lust.pdf"), bbox_inches="tight", pad_inches=0.02)
+    plt.savefig(join(SAVE_PATH, "figure_23.pdf"), bbox_inches="tight", pad_inches=0.02)
 
 
 plot_re_stresses()
@@ -313,7 +313,7 @@ def plot_dissipation():
     plt.tight_layout()
 
     plt.savefig(
-        join(SAVE_PATH, "eps_num_lust.pdf"), bbox_inches="tight", pad_inches=0.02
+        join(SAVE_PATH, "figure_24.pdf"), bbox_inches="tight", pad_inches=0.02
     )
 
 

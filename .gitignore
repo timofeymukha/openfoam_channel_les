@@ -3,4 +3,5 @@ processor*
 figures/*
 !figures/from_paper/
 !figures/from_paper/**
+analysis_scripts/venv/
 

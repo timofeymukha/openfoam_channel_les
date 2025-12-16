@@ -1,4 +1,4 @@
-"""Computes statistics of probe data, includng skewness and flatness."""
+"""Computes statistics of probe data, including skewness and flatness."""
 
 import matplotlib.pyplot as plt
 from os.path import join

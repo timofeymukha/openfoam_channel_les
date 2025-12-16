@@ -14,7 +14,7 @@ plt.rcParams.update(
 
 
 # Path with the simulation cases
-DATA = "."
+DATA = ".."
 
 # Case directories
 case_names = ["M1", "M2", "M3"]
@@ -155,5 +155,5 @@ plt.ylabel(r"$\overline {v'v'}^+$, $\overline {w'w'}^+$")
 plt.xlabel(r"$y^+$")
 plt.tight_layout()
 plt.savefig(
-    join(SAVE_PATH, "plane_vs_volume.pdf"), bbox_inches="tight", pad_inches=0.02
+    join(DATA, SAVE_PATH, "figure_19.pdf"), bbox_inches="tight", pad_inches=0.02
 )

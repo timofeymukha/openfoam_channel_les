@@ -85,6 +85,7 @@ cases = read_data()
 
 # %% Using FFT, one time step at a time
 
+# Select the case
 mesh = "M1"
 
 for compi, comp in enumerate(["u", "v", "w"]):
@@ -128,6 +129,7 @@ for compi, comp in enumerate(["u", "v", "w"]):
 # %% Using FFT loading the whole data in memory.
 # Faster, but needs a lot of RAM (Terabytes).
 
+# Select the case
 mesh = "M1"
 
 for compi, comp in enumerate(["u", "v", "w"]):
@@ -164,6 +166,7 @@ for compi, comp in enumerate(["u", "v", "w"]):
 # Supports dividing the data into (big) chunks along time when processing,
 # but still loads the entire component velocity array in memory.
 
+# Select the case
 mesh = "M1"
 
 # Number of chunks to dvidide the data in. Ideally set to one to put everything

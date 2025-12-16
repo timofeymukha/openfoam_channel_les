@@ -1,7 +1,6 @@
 import matplotlib.pyplot as plt
 from os.path import join
 import numpy as np
-import ofreaders
 import h5py
 
 plt.style.use("tableau-colorblind10")
@@ -194,7 +193,6 @@ cases = read_data()
 
 # %% utau errors
 
-
 def print_utau_errors():
     print("u_tau errors")
     for i, name in enumerate(case_names):
@@ -246,7 +244,7 @@ def re_stresses():
         plt.semilogx(
             cases[name]["y+"],
             cases[name]["vv"] / cases[name]["utau"] ** 2,
-            "--",
+            ":",
             lw=1,
             color=colors[i],
         )
@@ -258,7 +256,7 @@ def re_stresses():
             color=colors[i],
         )
 
-    plt.plot(dns_mean[:, 1], dns_fluct[:, 3], "--k", lw=1)
+    plt.plot(dns_mean[:, 1], dns_fluct[:, 3], ":k", lw=1)
     plt.plot(dns_mean[:, 1], dns_fluct[:, 4], "-.k", lw=1)
 
     plt.xlim(1, 1000)
@@ -273,12 +271,11 @@ def re_stresses():
 
     plt.subplots_adjust(bottom=0.5)  # Make space for the legend
 
-    plt.savefig(join(SAVE_PATH, "re_sigma.pdf"), bbox_inches="tight", pad_inches=0.02)
+    plt.savefig(join(SAVE_PATH, "figure_17.pdf"), bbox_inches="tight", pad_inches=0.02)
 
 
 re_stresses()
 # %% Numerical dissipation
-
 
 def dissipation():
     fig = plt.figure(figsize=(5, 3))
@@ -331,6 +328,7 @@ def dissipation():
     fig.legend(handles, labels, loc="lower center", ncol=2, bbox_to_anchor=(0.5, 0.1))
 
     plt.subplots_adjust(bottom=0.45)
+    plt.savefig(join(SAVE_PATH, "figure_18.pdf"), bbox_inches="tight", pad_inches=0.02)
 
 
 dissipation()

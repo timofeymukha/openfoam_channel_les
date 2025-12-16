@@ -64,8 +64,10 @@ Additional software
     converting probe data to HDF5. Not needed unless you want to perform this
     conversion.
   - Standard Python packages for scientific computing: `numpy`, `matplotlib`,
-    `h5py`. Used in the provided analysis scripts to plot figures, but if you
-    use e.g. Matlab to that end, you do not need this.
+    `scipy`, `h5py`, `tqdm`, `ofreaders`. Used in the provided analysis scripts
+    to plot figures, but if you use e.g. Matlab to that end, you do not need
+    this. A `requirements.txt` file is provided under `analysis_scripts` for
+    convenience, see also the README.md in that folder.
 
 ## Running the cases
 

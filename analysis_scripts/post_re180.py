@@ -21,7 +21,7 @@ SAVE_PATH = "../figures"
 
 nu = 3.5e-4
 
-labels = ["Implicit", "Sigma", "vD Smagorinsky"]
+labels = ["Implicit", "Sigma", "Smagorinsky"]
 
 # %% Load DNS data
 
@@ -178,7 +178,7 @@ def read_data():
             + cases[name]["p_diffusion"]
         )
 
-        if "_sigma" in name or "vd" in name:
+        if "_sigma" in name or "vd" in name or "smag" in name:
             cases[name]["nut"] = np.genfromtxt(
                 join(DATA, name, "postProcessing", "collapsedFields", time, "nut.xy")
             )[:, 1]
@@ -217,7 +217,7 @@ def plot_re_stresses():
         plt.semilogx(
             cases[name]["y+"],
             cases[name]["uu"] / cases[name]["utau"] ** 2,
-            lw=1,
+            lw=0.5,
             color="C" + str(i + 4),
             label=labels[i],
         )
@@ -226,12 +226,12 @@ def plot_re_stresses():
             cases[name]["y+"],
             cases[name]["uv"] / cases[name]["utau"] ** 2,
             "--",
-            lw=1,
+            lw=0.5,
             color="C" + str(i + 4),
         )
 
-    plt.plot(dns["mean"][:, 1], dns["fluct"][:, 2], "k", lw=1, label="DNS")
-    plt.plot(dns["mean"][:, 1], dns["fluct"][:, 5], "--k", lw=1)
+    plt.plot(dns["mean"][:, 1], dns["fluct"][:, 2], "k", lw=0.5, label="DNS")
+    plt.plot(dns["mean"][:, 1], dns["fluct"][:, 5], "--k", lw=0.5)
     plt.xlim(1, 180)
     plt.ylim(-1, 8)
     plt.ylabel(r"$\overline {u'u'}^+$, $\overline {u'v'}^+$")
@@ -243,21 +243,20 @@ def plot_re_stresses():
             cases[name]["y+"],
             cases[name]["vv"] / cases[name]["utau"] ** 2,
             ":",
-            lw=1,
+            lw=0.5,
             color="C" + str(i + 4),
         )
         plt.plot(
             cases[name]["y+"],
             cases[name]["ww"] / cases[name]["utau"] ** 2,
             "-.",
-            lw=1,
+            lw=0.5,
             color="C" + str(i + 4),
         )
 
-    plt.plot(dns["mean"][:, 1], dns["fluct"][:, 3], ":k", lw=1)
-    plt.plot(dns["mean"][:, 1], dns["fluct"][:, 4], "-.k", lw=1)
+    plt.plot(dns["mean"][:, 1], dns["fluct"][:, 3], ":k", lw=0.5)
+    plt.plot(dns["mean"][:, 1], dns["fluct"][:, 4], "-.k", lw=0.5)
     plt.xlim(1, 180)
-    # plt.ylim(0, 2.5)
     plt.ylabel(r"$\overline {v'v'}^+$, $\overline {w'w'}^+$")
     plt.xlabel(r"$y^+$")
 
@@ -268,7 +267,7 @@ def plot_re_stresses():
 
     plt.subplots_adjust(bottom=0.35)  # Make space for the legend
 
-    plt.savefig(join(SAVE_PATH, "re180_re.pdf"), bbox_inches="tight", pad_inches=0.02)
+    plt.savefig(join(SAVE_PATH, "figure_21.pdf"), bbox_inches="tight", pad_inches=0.02)
 
 
 plot_re_stresses()
@@ -332,7 +331,7 @@ def plot_dissipation():
     plt.tight_layout()
 
     plt.savefig(
-        join(SAVE_PATH, "eps_num_re180.pdf"), bbox_inches="tight", pad_inches=0.02
+        join(SAVE_PATH, "figure_22.pdf"), bbox_inches="tight", pad_inches=0.02
     )
 
 

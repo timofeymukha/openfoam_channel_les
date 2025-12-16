@@ -1,0 +1,6 @@
+numpy
+scipy
+h5py
+matplotlib
+tqdm
+git+https://gitlab.com/chalmers-marine-technology/ofreaders.git
