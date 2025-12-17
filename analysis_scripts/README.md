@@ -15,41 +15,53 @@ and install the dependencies as
 pip install -r requirements.txt
 ```
 
-## The contents of the scripts
-The scripts can be split into two categories.
+All scripts assume they are run from inside the `analysis_scripts` directory so
+that the relative paths to `..` resolve correctly. Unless noted otherwise,
+figures are written to `../figures`.
 
-1. Those that start with `compute_`, demonstrate how to compute various turbulent
-   statistics from probe data. This requires probe data stored as
-   `probes_u.hdf5` to be present in the cases M1, M2 and M3. Due to its size
-   these files are not present in the archive, see the top level README.md for
-   obtaining reduced data for the M1 case. For converting OpenFOAM ASCII probe
-   output to hdf5, see the `convert_probes_to_hdf5.py` script.
+## What is included
 
-   - `compute_plane_statistics.py`. Computes velocity statistics using probe
-     data in hdf5 format for cases M1, M2, M3.    - `compute_spanwise_spectra.py`. Computes the spanwize spectra. Requires
-     the probe data in hdf5 format.
-   - `compute_spectral_coherence.py`. Computes spectral coherence.
-   - `compute_two_point_corrs.py`. Demonstrate 3 ways of computing two-point
-     correlations, leading to equivalent results.
+### Utilities and data preparation
+- `convert_probes_to_hdf5.py` converts ASCII probe output under
+  `postProcessing/probes` to `probes_u.hdf5` and `probes_p.hdf5` for a selected
+  case.
+- `prepare_probes.py` builds a `system/probes` file from inlet face-centre
+  coordinates. Update the `CASE` path before running and in the target case
+  first run `postProcess -func surfaces -time 0` to generate the coordinates of
+  the face centers. The relevant configuration for that is under
+  `system/surfaces` in each case, which simply sets up sampling `p` from the
+  inlet patch.
 
-2. Those that start with `post_`, post-process results and produce figures. In
-   addition, some will print the errors in utau, that are reported in the Tables
-   in the paper.
-  - `post_main.py`. Produces Figures 2, 3, 4, 5, 6, 9, 10, 12, 13, 14. This is
-    the main post-processing script for the main simulation cases M1, M2, and
-    M3.
-  - `post_skewness_and_flattness.py`. Produces Figures 7 and 8, but without the
-    DNS data, because it is not publicly available. Shows skewness and flatness
-    profiles.
-  - `post_pimple_vs_rksym.py`. Produces Figures 15 and 16. Compares pimpleFoam
-    with rkSymFoam
-  - `post_implicit_vs_sigma.py`. Produces Figures 17 and 18. Compares implicit
-    LES and Sigma LES.
-  - `post_plane_vs_volume_statistics.py`. Produces Figure 19. Compares
-    volume-averaged and plane-averaged statistics.
-  - `plot_re180.py`. Produces Figures 21 and 22. Pertains to simulations at
-    Re_tau 180.
-  - `post_linear_vs_lust.py`. Produces Figures 23 and 24. Compares linear and
-    LUST schemes.
+### Computing statistics from probe data
+- `compute_plane_statistics.py` uses `probes_u.hdf5` M1, M2 and M3 to
+  compute mean, variance, skewness and flatness profiles, saving
+  `plane_stats.txt` into each case directory. You can adapt it to do the same
+  for other cases for which you choose to sample probes.
+- `compute_spanwise_spectra.py` demonstrates how to compute 1D spanwise energy
+  spectra (currently set to process `M1`, but easily configurable) and writes
+  `z_spectrum_{u,v,w}.txt`.
+- `compute_spectral_coherence.py` shows how to compute linear spectral coherence
+  relative to $y^+ = 2$ using `probes_u.hdf5`, currently reads from case `M1`
+  but easily configurable.
+- `compute_two_point_corrs.py` contains three approaches for computing two-point
+  correlations from `probes_u.hdf5` and writes `z_tpcorr_{comp}_fft.txt`,
+  `z_tpcorr_{comp}_fullfft.txt`, and `z_tpcorr_{comp}_roll.txt`. The case is
+  configurable as in the other scripts.
 
-
+### Plotting and figure generation
+- `post_main.py` produces Figures 2, 3, 4, 5, 6, 9, 10, 12, 13, and 14 for the
+  main cases M1, M2 and M3.
+- `post_skewness_and_flatness.py` produces Figures 7 and 8 (skewness and
+  flatness profiles; DNS data not included).
+- `post_pimple_vs_rskym.py` produces Figures 15 and 16 comparing `pimpleFoam`
+  and `RKSymFOAM`.
+- `post_implicit_vs_sigma.py` produces Figures 17 and 18 comparing implicit LES
+  and Sigma LES.
+- `post_plane_vs_volume_statistics.py` produces Figure 19 comparing plane- and
+  volume-averaged statistics for M2.
+- `post_cfl.py` produces Figure 20 comparing different target CFL numbers on the
+  M1 grid.
+- `post_re180.py` produces Figures 21 and 22 for the Re_tau = 180 cases in
+  `re180_simulations`.
+- `post_linear_vs_lust.py` produces Figures 23 and 24 comparing linear and LUST
+  schemes.
