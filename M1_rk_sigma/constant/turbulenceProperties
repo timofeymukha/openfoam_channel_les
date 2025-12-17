@@ -15,6 +15,20 @@ FoamFile
 }
 // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
 
-simulationType laminar; 
+simulationType LES;
 
-// ************************************************************************* //
+LES
+{
+   turbulence on;
+
+   LESModel sigma;
+
+   printCoeffs     on;
+
+   delta           cubeRootVol;
+
+   cubeRootVolCoeffs
+   {
+      deltaCoeff      1;
+   }
+}
