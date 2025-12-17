@@ -17,7 +17,9 @@ pip install -r requirements.txt
 
 All scripts assume they are run from inside the `analysis_scripts` directory so
 that the relative paths to `..` resolve correctly. Unless noted otherwise,
-figures are written to `../figures`.
+figures are written to `../figures`. To configure the location of the data
+and where to output the figures, one can manipulated the associated string
+variables in the beginning of the scripts.
 
 ## What is included
 
