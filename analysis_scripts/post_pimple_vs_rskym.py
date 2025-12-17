@@ -10,10 +10,12 @@ plt.rcParams.update(
     {"axes.grid": True, "grid.color": "#DDDDDD", "grid.linestyle": "dashed"}
 )
 
-FIGSIZE = (5, 2.5)
 
 # Path with the simulation cases
 DATA = ".."
+
+# Path for saving figures
+SAVE_PATH = "../figures"
 
 # Case directories
 case_names = ["M1", "M1_rk", "M2", "M2_rk"]
@@ -22,8 +24,7 @@ labels = ["M1, pimpleFoam", "M1, RKSymFoam", "M2, pimpleFoam", "M2, RKSymFoam"]
 
 colors = ["maroon", "salmon", "mediumblue", "deepskyblue"]
 
-# Path for saving figures
-SAVE_PATH = "../figures"
+FIGSIZE = (5, 2.5)
 
 # Viscosity
 nu = 5e-5

@@ -3,7 +3,7 @@ import matplotlib.pyplot as plt
 from os.path import join
 
 # Set paths
-CASE = "E:/OpenFOAM/timofey-v2306/run/channel_flow/openfoam_channel_les"
+CASE = "../M1"
 PATH = join(CASE, "postProcessing/surfaces/0/inlet/faceCentres")
 
 

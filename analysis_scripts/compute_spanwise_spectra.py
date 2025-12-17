@@ -91,7 +91,7 @@ cases = read_data()
 # %%
 
 # Select the case
-mesh = "M2_sigma"
+mesh = "M1"
 
 for compi, comp in enumerate(["u", "v", "w"]):
     uhat = []
