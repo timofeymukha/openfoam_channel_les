@@ -15,13 +15,13 @@ plt.rcParams.update(
 
 
 # Path with the simulation cases
-DATA = "."
+DATA = ".."
 
 # Case directories
 case_names = ["M1", "M2", "M3"]
 
 # Path for saving figures
-SAVE_PATH = "figures"
+SAVE_PATH = join(DATA, "figures")
 
 FIGSIZE = (5, 2.5)
 
@@ -132,7 +132,7 @@ ax2.set_xlabel(r"$y^+$")
 ax3.set_xlabel(r"$y^+$")
 plt.tight_layout()
 
-plt.savefig(join(SAVE_PATH, "skewness.pdf"), bbox_inches="tight", pad_inches=0.02)
+plt.savefig(join(SAVE_PATH, "figure_7.pdf"), bbox_inches="tight", pad_inches=0.02)
 
 # %% flatness
 
@@ -173,4 +173,4 @@ ax2.set_xlabel(r"$y^+$")
 ax3.set_xlabel(r"$y^+$")
 plt.tight_layout()
 
-plt.savefig(join(SAVE_PATH, "flatness.pdf"), bbox_inches="tight", pad_inches=0.02)
+plt.savefig(join(SAVE_PATH, "figure_8.pdf"), bbox_inches="tight", pad_inches=0.02)

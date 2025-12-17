@@ -32,10 +32,24 @@ The scripts can be split into two categories.
    - `compute_two_point_corrs.py`. Demonstrate 3 ways of computing two-point
      correlations, leading to equivalent results.
 
-2. Those that start with `post_`, post-process results and produce figures.
-  - `post_pimple_vs_rksym.py`. Produces Figures 15 and 16.
-  - `post_implicit_vs_sigma.py`. Produces Figures 17 and 18.
-  - `post_plane_vs_volume_statistics.py`. Produces Figure 19.
-  - `post_linear_vs_lust.py`. Produces Figures 23 and 24.
+2. Those that start with `post_`, post-process results and produce figures. In
+   addition, some will print the errors in utau, that are reported in the Tables
+   in the paper.
+  - `post_main.py`. Produces Figures 2, 3, 4, 5, 6, 9, 10, 12, 13, 14. This is
+    the main post-processing script for the main simulation cases M1, M2, and
+    M3.
+  - `post_skewness_and_flattness.py`. Produces Figures 7 and 8, but without the
+    DNS data, because it is not publicly available. Shows skewness and flatness
+    profiles.
+  - `post_pimple_vs_rksym.py`. Produces Figures 15 and 16. Compares pimpleFoam
+    with rkSymFoam
+  - `post_implicit_vs_sigma.py`. Produces Figures 17 and 18. Compares implicit
+    LES and Sigma LES.
+  - `post_plane_vs_volume_statistics.py`. Produces Figure 19. Compares
+    volume-averaged and plane-averaged statistics.
+  - `plot_re180.py`. Produces Figures 21 and 22. Pertains to simulations at
+    Re_tau 180.
+  - `post_linear_vs_lust.py`. Produces Figures 23 and 24. Compares linear and
+    LUST schemes.
 
 

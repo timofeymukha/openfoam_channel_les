@@ -23,6 +23,8 @@ Kindly, cite the paper if you use the data in your research.
   - `M1_re180`, implicit LES.
   - `M1_re180_sigma`, LES with the Sigma model.
   - `M1_re180_smag `, LES with the Smagorinsky model.
+- The `M1_cfl01` and `M1_cfl02` folders contain additional simulations on the
+  M1 grid with the target CFL number set to 0.1 and 0.2, respectively.
 - The folder `analysis_scripts` contains Python scripts that can be used to
 generate figures found in the paper, and compute quantities like spectra. The
 scripts are meant to be launched from inside the `analysis_scripts` folder

@@ -63,7 +63,6 @@ def read_data():
     cases = {}
 
     for i, name in enumerate(case_names):
-        print(name)
         cases[name] = {}
         time = times[i]
 
@@ -251,7 +250,7 @@ def delta_y():
     ax1.set_ylim(0, 40)
     plt.tight_layout()
 
-    plt.savefig(join(SAVE_PATH, "delta_y.pdf"), bbox_inches="tight", pad_inches=0.02)
+    plt.savefig(join(SAVE_PATH, "figure_3.pdf"), bbox_inches="tight", pad_inches=0.02)
 
 
 delta_y()
@@ -328,7 +327,7 @@ def utau_convergence():
     plt.xlabel(r"$t u^{dns}_\tau / \delta$")
     plt.tight_layout()
     plt.savefig(
-        join(SAVE_PATH, "utau_convergence.pdf"),
+        join(SAVE_PATH, "figure_2.pdf"),
         bbox_inches="tight",
         pad_inches=0.02,
     )
@@ -374,7 +373,7 @@ def mean_velocity():
     plt.ylabel(r"$\bar u^+$")
     plt.tight_layout()
 
-    plt.savefig(join(SAVE_PATH, "u.pdf"), bbox_inches="tight", pad_inches=0.02)
+    plt.savefig(join(SAVE_PATH, "figure_4.pdf"), bbox_inches="tight", pad_inches=0.02)
 
 
 mean_velocity()
@@ -435,7 +434,7 @@ def re_stresses():
     plt.xlabel(r"$y^+$")
 
     plt.tight_layout()
-    plt.savefig(join(SAVE_PATH, "re.pdf"), bbox_inches="tight", pad_inches=0.02)
+    plt.savefig(join(SAVE_PATH, "figure_5.pdf"), bbox_inches="tight", pad_inches=0.02)
 
 
 re_stresses()
@@ -504,7 +503,7 @@ def vorticity_fluctuations():
     )
     plt.xlabel(r"$y^+$")
     plt.tight_layout()
-    plt.savefig(join(SAVE_PATH, "vorticity.pdf"), bbox_inches="tight", pad_inches=0.02)
+    plt.savefig(join(SAVE_PATH, "figure_6.pdf"), bbox_inches="tight", pad_inches=0.02)
 
 
 vorticity_fluctuations()
@@ -568,7 +567,7 @@ def k_budget():
     plt.ylabel(r"$k$ budget terms")
     plt.legend()
     plt.tight_layout()
-    plt.savefig(join(SAVE_PATH, "budget.pdf"), bbox_inches="tight", pad_inches=0.02)
+    plt.savefig(join(SAVE_PATH, "figure_9.pdf"), bbox_inches="tight", pad_inches=0.02)
 
 
 k_budget()
@@ -664,7 +663,7 @@ def log_log_spectra():
 
     plt.tight_layout()
     plt.savefig(
-        join(SAVE_PATH, "spectra_loglog.pdf"),
+        join(SAVE_PATH, "figure_12.pdf"),
         bbox_inches="tight",
         pad_inches=0.02,
     )
@@ -737,7 +736,7 @@ def premultiplied_spectra_and_coherence():
     ax[1].grid()
     plt.tight_layout()
     plt.savefig(
-        join(SAVE_PATH, "spectra_2d.png"),
+        join(SAVE_PATH, "figure_13.png"),
         dpi=600,
         bbox_inches="tight",
         pad_inches=0.02,
@@ -848,7 +847,7 @@ def two_point_correlations():
     plt.tight_layout()
 
     plt.savefig(
-        join(SAVE_PATH, "two_point_corr.pdf"),
+        join(SAVE_PATH, "figure_14.pdf"),
         bbox_inches="tight",
         pad_inches=0.02,
     )
@@ -1006,7 +1005,7 @@ def lumely_triangle():
     plt.tight_layout()
     plt.legend()
 
-    plt.savefig(join(SAVE_PATH, "triangle.pdf"), bbox_inches="tight", pad_inches=0.02)
+    plt.savefig(join(SAVE_PATH, "figure_10.pdf"), bbox_inches="tight", pad_inches=0.02)
 
 
 lumely_triangle()
