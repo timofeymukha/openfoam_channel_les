@@ -18,14 +18,14 @@ Kindly, cite the paper if you use the data in your research.
   `pimpleFoam`.
 - `M1_rk_sigma` runs the Sigma LES model on the M1 grid using RKSymFOAM.
 - `M1_diffusive` uses LUST for the convection scheme.
-- `re180_simulations` collects additional simulations at Re_tau = 180:
-  - `M1_re180`, implicit LES.
-  - `M1_re180_sigma`, LES with the Sigma model.
-  - `M1_re180_smag`, LES with the Smagorinsky model.
 - `M1_cfl01` and `M1_cfl02` contain additional simulations on the M1 grid with
   the target CFL number set to 0.1 and 0.2, respectively. Only results are
   provided; the setup matches `M1` except for the `maxCo` value in
   `system/controlDict`.
+- `re180_simulations` collects additional simulations at Re_tau = 180:
+  - `M1_re180`, implicit LES.
+  - `M1_re180_sigma`, LES with the Sigma model.
+  - `M1_re180_smag`, LES with the Smagorinsky model.
 - `analysis_scripts` contains Python scripts that can be used to generate the
   figures found in the paper and compute quantities like spectra. The scripts
   are meant to be launched from inside the `analysis_scripts` folder directly;
@@ -66,10 +66,9 @@ Additional software
     for handling various OpenFOAM-generated files in Python. Here used for
     converting probe data to HDF5. Not needed unless you want to perform this
     conversion.
-  - Standard Python packages for scientific computing: `numpy`, `matplotlib`,
-    `scipy`, `h5py`, `tqdm`, `ofreaders`. Used in the provided analysis scripts
-    to plot figures, but if you use e.g. Matlab to that end, you do not need
-    this. A `requirements.txt` file is provided under `analysis_scripts` for
+  - Python packages: `numpy`, `matplotlib`, `scipy`, `h5py`, `tqdm`,
+    `ofreaders`. Used in the provided analysis scripts to plot figures. A
+    `requirements.txt` file is provided under `analysis_scripts` for
     convenience, see also the README.md in that folder.
 
 ## Running the cases
@@ -154,7 +153,6 @@ For each of the cases `M1`, `M2` and `M3`, the following is provided.
   `<u>`, `<u'u'>`, `<v'v'>`, `<w'w'>`, `S_u`, `S_v`, `S_w`, `F_u`, `F_v`, `F_w`.
   Each row corresponds to a wall-normal location, increasing from the first
   off-wall cell toward the center of the channel.
-
 - `z_spectrum_*.txt` files containing the spanwise spectra for each wall-normal
   value.
 - `coherence_*.txt` files containing the linear coherence spectra with respect
