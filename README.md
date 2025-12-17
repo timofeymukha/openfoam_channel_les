@@ -1,4 +1,4 @@
-# LES of Channnel flow with OpenFOAM
+# LES of Channel flow with OpenFOAM
 
 ## Introduction
 
@@ -11,33 +11,34 @@ Kindly, cite the paper if you use the data in your research.
 
 ## Directory structure
 
-- In the data, `M1`, `M2`, and `M3` correspond to 3 different grids,
-  increasingly fine. The corresponding folders with the same name contain data
-  from the implicit LES on the corresponding grid.
-- The `M1_rk`, `M2_rk` and  `M1_sigma `, `M2_sigma` cases correspond to
-  simulations using [RKSymFOAM](https://github.com/janneshopman/RKSymFoam)
-  solver, and the Sigma LES model.
-- The `M1_diffusive` case uses LUST for the convection scheme.
-- The `re180_simulations` folder contains additional simulations at Re_tau =
-  180.
+- `M1`, `M2`, `M3` contain base implicit LES case setups and results on three
+  increasingly fine grids.
+- `M1_rk`, `M2_rk` are RKSymFOAM versions of the M1 and M2 cases.
+- `M1_sigma`, `M2_sigma` run the Sigma LES model on the M1 and M2 grids using
+  `pimpleFoam`.
+- `M1_rk_sigma` runs the Sigma LES model on the M1 grid using RKSymFOAM.
+- `M1_diffusive` uses LUST for the convection scheme.
+- `re180_simulations` collects additional simulations at Re_tau = 180:
   - `M1_re180`, implicit LES.
   - `M1_re180_sigma`, LES with the Sigma model.
-  - `M1_re180_smag `, LES with the Smagorinsky model.
-- The `M1_cfl01` and `M1_cfl02` folders contain additional simulations on the
-  M1 grid with the target CFL number set to 0.1 and 0.2, respectively.
-- The folder `analysis_scripts` contains Python scripts that can be used to
-generate figures found in the paper, and compute quantities like spectra. The
-scripts are meant to be launched from inside the `analysis_scripts` folder
-directly, otherwise you will need to change the paths to the data inside the
-scrips.
-- The folder `dns` contains a bash script for downloading the DNS data by Lee
-and Moser (2015). If the script is not executable after downloading it, you can
-use the `chmod` utility to set appropriate execution rights. The paper also
-makes use of another DNS dataset for skewness and flatness, obtained by us
-through private communication with P. Schlatter and S. Toosi at FAU, Germany. As
-such, we are not at liberty to share it publicly.
-- The folder `figures` contains a subdirectory, `from_paper`, containing all 24
-  figures used in OpenFOAM Journal article. This folder also serves as the
+  - `M1_re180_smag`, LES with the Smagorinsky model.
+- `M1_cfl01` and `M1_cfl02` contain additional simulations on the M1 grid with
+  the target CFL number set to 0.1 and 0.2, respectively. Only results are
+  provided; the setup matches `M1` except for the `maxCo` value in
+  `system/controlDict`.
+- `analysis_scripts` contains Python scripts that can be used to generate the
+  figures found in the paper and compute quantities like spectra. The scripts
+  are meant to be launched from inside the `analysis_scripts` folder directly;
+  otherwise you will need to change the paths to the data inside the scripts.
+  See `analysis_scripts/README.md` for a script-by-script overview.
+- `dns` contains a bash script for downloading the DNS data by Lee and Moser
+  (2015). If the script is not executable after downloading it, you can use the
+  `chmod` utility to set appropriate execution rights. The paper also makes use
+  of another DNS dataset for skewness and flatness, obtained by us through
+  private communication with P. Schlatter and S. Toosi at FAU, Germany. As
+  such, we are not at liberty to share it publicly.
+- `figures` contains a subdirectory, `from_paper`, containing all 24 figures
+  used in OpenFOAM Journal article. This folder also serves as the default
   output for the scripts in the `analysis_scripts` folder.
 
 ## Software
@@ -54,13 +55,13 @@ Additional software
     can skip this.
   - [runTimeChannelBudgets](https://github.com/janneshopman/runTimeChannelBudgets)
     Tool for computing TKE budget terms.
-  - [popstChannelFlow](https://github.com/timofeymukha/postChannelFlow) Tool for
+  - [postChannelFlow](https://github.com/timofeymukha/postChannelFlow) Tool for
     averaging the averaged fields across x and z. You can use the built-in
     `postChannel`, but that will average only a hardcoded subset of the fields.
 - The following are not needed to run `pimpleFoam` cases.
   - [RKSymFOAM](https://github.com/janneshopman/RKSymFoam) Low-dissipation
-  solver with Runge-Kutta time steppers. Needed for running the `_rk` cases
-  only.
+    solver with Runge-Kutta time steppers. Needed for running the `_rk` cases
+    only.
   - [ofreaders](https://gitlab.com/chalmers-marine-technology/ofreaders/) Tool
     for handling various OpenFOAM-generated files in Python. Here used for
     converting probe data to HDF5. Not needed unless you want to perform this
@@ -162,8 +163,12 @@ For each of the cases `M1`, `M2` and `M3`, the following is provided.
   the spanwise direction for each wall-normal location.
 
 For the remaining cases, probe data has not been collected, so the corresponding
-results are not present (`plane_stats.txt`, `z_spectrum:_*.txt`,
-`coherence_*.txt`). Also, the `averageYPlus` data is not included.
+results are not present (`plane_stats.txt`, `z_spectrum_*.txt`,
+`coherence_*.txt`). Also, the `averageYPlus` data is not included. Finally,
+to save space for cases `M1_cfl01` and `M1_cfl02` we only provide the results
+and not the case setup files. The setup is identical to `M1`, except for the
+value of the `maxCo` keyword in the `controlDict`.
+
 
 ## Probe data
 Due to the size of the produced probe data files (> 100 Gb for the M3 case) we
@@ -176,6 +181,3 @@ files only every 4th time-step is retained.
 [wall-normal component](https://u.pcloud.link/publink/show?code=XZqJAF5ZmctdvgfsfdX5ny99q4RFyFnesxTk)
 
 [spanwise component](https://u.pcloud.link/publink/show?code=XZAJAF5Zrkd0e60GXdY2DOpMsrppn7UfnLh7)
-
-
-
