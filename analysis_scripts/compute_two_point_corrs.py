@@ -26,9 +26,6 @@ case_names = [
     "M3",
 ]
 
-# Path for saving figures
-SAVE_PATH = "figures"
-
 # Viscosity
 nu = 5e-5
 

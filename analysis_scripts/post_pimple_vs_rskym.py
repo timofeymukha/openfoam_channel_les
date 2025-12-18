@@ -15,7 +15,7 @@ plt.rcParams.update(
 DATA = ".."
 
 # Path for saving figures
-SAVE_PATH = "../figures"
+SAVE_PATH = join("..", "figures")
 
 # Case directories
 case_names = ["M1", "M1_rk", "M2", "M2_rk"]

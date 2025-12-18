@@ -16,11 +16,11 @@ plt.rcParams.update(
 # Path with the simulation cases
 DATA = ".."
 
+# Path for saving figures
+SAVE_PATH = join("..", "figures")
+
 # Case directories
 case_names = ["M1", "M2", "M3"]
-
-# Path for saving figures
-SAVE_PATH = "../figures"
 
 FIGSIZE = (5, 2.5)
 

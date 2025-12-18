@@ -13,8 +13,6 @@ DATA = ".."
 # Case directories
 case_names = ["M1", "M2", "M3"]
 
-# Path for saving figures
-SAVE_PATH = "figures"
 
 FIGSIZE = (5, 2.5)
 

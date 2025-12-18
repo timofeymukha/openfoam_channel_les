@@ -15,15 +15,15 @@ FIGSIZE = (5, 2.5)
 # Path with the simulation cases
 DATA = ".."
 
+# Path for saving figures
+SAVE_PATH = join("..", "figures")
+
 # Case directories
 case_names = ["M1", "M1_diffusive"]
 
 labels = ["M1, linear", "M1, LUST"]
 
 colors = ["C4", "C5"]
-
-# Path for saving figures
-SAVE_PATH = "../figures"
 
 # Viscosity
 nu = 5e-5

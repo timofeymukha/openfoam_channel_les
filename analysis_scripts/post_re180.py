@@ -12,12 +12,14 @@ plt.rcParams.update(
 
 FIGSIZE = (5, 2.5)
 
+# Path with the simulation cases
 DATA = "../re180_simulations"
+
+# Path for saving figures
+SAVE_PATH = join("..", "figures")
 
 case_names = ["M1_re180", "M1_re180_sigma", "M1_re180_smag"]
 colors = ["C4", "C5", "C6"]
-
-SAVE_PATH = "../figures"
 
 nu = 3.5e-4
 

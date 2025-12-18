@@ -18,8 +18,12 @@ pip install -r requirements.txt
 All scripts assume they are run from inside the `analysis_scripts` directory so
 that the relative paths to `..` resolve correctly. Unless noted otherwise,
 figures are written to `../figures`. To configure the location of the data
-and where to output the figures, one can manipulated the associated string
-variables in the beginning of the scripts.
+and where to output the figures, one can manipulate the associated string
+variables in the beginning of each script:
+- `DATA`, the path to the folder with the simulation cases. Preset to `..`.
+- `SAVE_PATH`, the path where the figure will be saved. Preset to `../figures`.
+- `CASE`, the name of the case. For scripts that only operate on a single case
+  at a time. Preset to `M1`.
 
 ## What is included
 
@@ -28,11 +32,10 @@ variables in the beginning of the scripts.
   `postProcessing/probes` to `probes_u.hdf5` and `probes_p.hdf5` for a selected
   case.
 - `prepare_probes.py` builds a `system/probes` file from inlet face-centre
-  coordinates. Update the `CASE` path before running and in the target case
-  first run `postProcess -func surfaces -time 0` to generate the coordinates of
-  the face centers. The relevant configuration for that is under
-  `system/surfaces` in each case, which simply sets up sampling `p` from the
-  inlet patch.
+  coordinates. First, first run `postProcess -func surfaces -time 0` to generate
+  the coordinates of the face centres. The relevant configuration for that is
+  under `system/surfaces` in each case, which simply sets up sampling `p` from
+  the inlet patch.
 
 ### Computing statistics from probe data
 - `compute_plane_statistics.py` uses `probes_u.hdf5` M1, M2 and M3 to

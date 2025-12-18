@@ -8,8 +8,6 @@ from scipy.signal import periodogram
 # %%
 DATA = ".."
 
-SAVE_PATH = "figures"
-
 # Case directories
 case_names = ["M1", "M2", "M3", "M2_sigma"]
 # Viscosity

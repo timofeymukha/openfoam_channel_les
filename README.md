@@ -27,9 +27,7 @@ Kindly, cite the paper if you use the data in your research.
   - `M1_re180_sigma`, LES with the Sigma model.
   - `M1_re180_smag`, LES with the Smagorinsky model.
 - `analysis_scripts` contains Python scripts that can be used to generate the
-  figures found in the paper and compute quantities like spectra. The scripts
-  are meant to be launched from inside the `analysis_scripts` folder directly;
-  otherwise you will need to change the paths to the data inside the scripts.
+  figures found in the paper and compute quantities from collected probe data.
   See `analysis_scripts/README.md` for a script-by-script overview.
 - `dns` contains a bash script for downloading the DNS data by Lee and Moser
   (2015). If the script is not executable after downloading it, you can use the

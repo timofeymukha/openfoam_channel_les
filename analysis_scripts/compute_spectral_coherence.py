@@ -10,11 +10,13 @@ import h5py
 # %%
 DATA = ".."
 
+CASE = "M1"
+
 # Viscosity
 nu = 5e-5
 
 # Select the data file from one of the cases
-data = h5py.File(join(DATA, "M1", "probes_u.hdf5"), "r")
+data = h5py.File(join(DATA, CASE, "probes_u.hdf5"), "r")
 
 t = data["times"][:]
 locs = data["locations"][:]
@@ -82,3 +84,5 @@ coherence = nominator / denominator
 # The coherence at this point is symmetric around
 coherence = coherence[:, : int(nz / 2)] + coherence[:, int(nz / 2) :][:, ::-1]
 coherence *= 0.5
+
+np.savetxt(join(DATA, CASE, "coherence.txt"), coherence)

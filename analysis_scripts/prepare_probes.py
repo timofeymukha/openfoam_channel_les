@@ -3,8 +3,12 @@ import matplotlib.pyplot as plt
 from os.path import join
 
 # Set paths
-CASE = "../M1"
-PATH = join(CASE, "postProcessing/surfaces/0/inlet/faceCentres")
+DATA = ".."
+CASE = "M1"
+
+# This file must exist in the target case! Generate using
+# `postProcess -func surfaces -time 0`
+PATH = join(DATA, CASE, "postProcessing/surfaces/0/inlet/faceCentres")
 
 
 with open(PATH) as points_file:
