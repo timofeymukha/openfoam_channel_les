@@ -14,12 +14,11 @@ discreteBudgets
 
     codeInclude
     #{
-        #include "midPoint.H"
-        #include "reverseLinear.H"
         #include "gaussConvectionScheme.H"
         #include "gaussLaplacianScheme.H"
         #include "uncorrectedSnGrad.H"
         #include "orthogonalSnGrad.H"
+        #include "convectionScheme.H"
     #};
 
     codeOptions
@@ -70,12 +69,12 @@ discreteBudgets
 
         djuidjui = djui && djui;
 
-        Cui = fv::gaussConvectionScheme<vector>
+        Cui = fv::convectionScheme<vector>::New
         (
-            mesh(),
-            phi,
-            linear<vector>(mesh())
-        ).fvcDiv(phi, U);
+            mesh(),                    // fvMesh
+            phi,                       // surfaceScalarField (flux)
+            mesh().divScheme("div(phi,U)")  // name of the div-scheme entry
+        )().fvcDiv(phi, U);
 
         uiCui = U & Cui;
 
@@ -85,6 +84,7 @@ discreteBudgets
             linear<scalar>(mesh()),
             fv::orthogonalSnGrad<vector>(mesh())
         ).fvcLaplacian(onef, U);
+
 
         LuiSgs = fvc::laplacian(nut, U);
 
