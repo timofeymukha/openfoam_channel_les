@@ -84,14 +84,20 @@ demonstration of all the necessary steps to run the case.
 # In this case, run
 # decomposePar
 # after constructing the grid and run funkySetFields and the solver
-# in parallel. Some other commands also have to be adjusted, such
-# as the rm.
+# in parallel.
+# After the solver is done, run
+# reconstructPar -latestTime
+# The paths in the rm command below have to also be adjusted.
 
 # Copy dummy initial conditions
 cp -r 0.org 0
 
 # Generate the grid
 blockMesh
+
+# Run
+# decomposePar
+# here if running in parallel
 
 # You can additionally run
 # renumberMesh
@@ -114,6 +120,10 @@ rm -r 250/uniform
 
 # Change the endTime in the controlDict to 750 and run the solver again.
 pimpleFoam
+
+# Run
+# reconstructPar
+# here if running in parallel
 
 # Average fields in xz
 postChannelFlow -latestTime
