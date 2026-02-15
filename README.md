@@ -6,7 +6,7 @@ This repository contains OpenFOAM v2306 case setup files and results for channel
 flow at $Re_\tau = 1000$.
 
 It accompanies the following publication in the OpenFOAM Journal:
-[https://doi.org/10.51560/ofj.v5.159](https://doi.org/10.51560/ofj.v5.159).
+[https://doi.org/10.51560/ofj.v6.159](https://doi.org/10.51560/ofj.v6.159).
 Kindly, cite the paper if you use the data in your research.
 
 ## Directory structure
