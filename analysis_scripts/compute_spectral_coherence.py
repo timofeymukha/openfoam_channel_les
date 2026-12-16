@@ -37,7 +37,8 @@ dz = lz / nz
 
 
 # Load data and reshape to time x y x z
-data = data["data"][:, :, 1].reshape(nt, ny, nz)
+# The last index selects the velocity component: 0, 1, 2 for u, v, w.
+data = data["data"][:, :, 0].reshape(nt, ny, nz)
 
 # demean u
 umean = np.mean(data, axis=0)
@@ -81,8 +82,9 @@ denominator = (
 
 coherence = nominator / denominator
 
-# The coherence at this point is symmetric around
-coherence = coherence[:, : int(nz / 2)] + coherence[:, int(nz / 2) :][:, ::-1]
-coherence *= 0.5
+# The coherence is identical for the positive and negative frequencies, so we
+# keep the positive ones only. The zero frequency is dropped, so that the
+# columns correspond to the values in lambda_z.
+coherence = coherence[:, 1 : nz // 2 + 1]
 
 np.savetxt(join(DATA, CASE, "coherence.txt"), coherence)

@@ -121,7 +121,7 @@ for compi, comp in enumerate(["u", "v", "w"]):
             )
 
             if compi == 0:
-                uprime -= cases[mesh]["u"][np.newaxis, :ny, np.newaxis]
+                uprime -= cases[mesh]["u"][np.newaxis, 1 : ny + 1, np.newaxis]
 
             f, ux = periodogram(
                 uprime, fs=nz / lz, scaling="density", axis=2, detrend=False

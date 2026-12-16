@@ -197,7 +197,7 @@ for compi, comp in enumerate(["u"]):  # , "v", "w"]):
 
         chunk_size = nt // n_chunks  # Size of each chunk
 
-        uprime = data["data"][:, :, compi].reshape(nt, ny, nz)
+        uprime = data["data"][:nt, :, compi].reshape(nt, ny, nz)
 
         if compi == 0:
             # demean
@@ -211,7 +211,7 @@ for compi, comp in enumerate(["u"]):  # , "v", "w"]):
             rolled = uprime[chnki : chnki + chunk_size, :, :]
             tpcorr = np.zeros((ny, nz))
 
-            for i in tqdm(range(nz - 1)):
+            for i in tqdm(range(nz)):
 
                 # Broadcast the multiplication of the 0th column across all
                 # and take the mean in time.
@@ -220,7 +220,7 @@ for compi, comp in enumerate(["u"]):  # , "v", "w"]):
                 # Roll to get a new reference point
                 rolled = np.roll(rolled, 1, axis=2)
 
-            tpcorr /= nz - 1
+            tpcorr /= nz
 
             tpcorr_list.append(tpcorr)
 
