@@ -58,7 +58,7 @@ variables in the beginning of each script:
   main cases M1, M2 and M3.
 - `post_skewness_and_flatness.py` produces Figures 7 and 8 (skewness and
   flatness profiles; DNS data not included).
-- `post_pimple_vs_rskym.py` produces Figures 15 and 16 comparing `pimpleFoam`
+- `post_pimple_vs_rksym.py` produces Figures 15 and 16 comparing `pimpleFoam`
   and `RKSymFOAM`.
 - `post_implicit_vs_sigma.py` produces Figures 17 and 18 comparing implicit LES
   and Sigma LES.

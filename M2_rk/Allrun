@@ -32,7 +32,7 @@ funkySetFields -time 0
 # initial transient. You may want to make an initial investigation of
 # the results at this point, to check for any obvious issues. There
 # should not be any, but this is just good practice in general.
-pimpleFoam
+RKSymFoam
 
 # Remove the mean fields to restart the averages. This way new averages
 # will not be contaminated by the initial transient.
@@ -40,7 +40,7 @@ rm 250/*Mean
 rm -r 250/uniform
 
 # Change the endTime in the controlDict to 750 and run the solver again.
-pimpleFoam
+RKSymFoam
 
 # Run
 # reconstructPar
